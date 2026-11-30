@@ -62,3 +62,26 @@ do
 done
 ```
 
+## Predictions unique to each tool
+
+```bash
+# OrthoFinder
+total=$(wc -l < QfO_2020_04_benchmarking_service_files/orthofinder_QfO_2020_04.sorted.tsv)
+unique=$(LC_ALL=C comm -23 QfO_2020_04_benchmarking_service_files/orthofinder_QfO_2020_04.sorted.tsv <(cat QfO_2020_04_benchmarking_service_files/{proteinortho,sonicparanoid,orthologer}_QfO_2020_04.sorted.tsv | LC_ALL=C sort -u) | wc -l)
+awk -v u="$unique" -v t="$total" 'BEGIN {printf "OrthoFinder: %d (%.1f%%)\n", u, u/t*100}'
+
+# Proteinortho
+total=$(wc -l < QfO_2020_04_benchmarking_service_files/proteinortho_QfO_2020_04.sorted.tsv)
+unique=$(LC_ALL=C comm -23 QfO_2020_04_benchmarking_service_files/proteinortho_QfO_2020_04.sorted.tsv <(cat QfO_2020_04_benchmarking_service_files/{orthofinder,sonicparanoid,orthologer}_QfO_2020_04.sorted.tsv | LC_ALL=C sort -u) | wc -l)
+awk -v u="$unique" -v t="$total" 'BEGIN {printf "Proteinortho: %d (%.1f%%)\n", u, u/t*100}'
+
+# SonicParanoid2
+total=$(wc -l < QfO_2020_04_benchmarking_service_files/sonicparanoid_QfO_2020_04.sorted.tsv)
+unique=$(LC_ALL=C comm -23 QfO_2020_04_benchmarking_service_files/sonicparanoid_QfO_2020_04.sorted.tsv <(cat QfO_2020_04_benchmarking_service_files/{proteinortho,orthofinder,orthologer}_QfO_2020_04.sorted.tsv | LC_ALL=C sort -u) | wc -l)
+awk -v u="$unique" -v t="$total" 'BEGIN {printf "SonicParanoid2: %d (%.1f%%)\n", u, u/t*100}'
+
+# OrthoLoger
+total=$(wc -l < QfO_2020_04_benchmarking_service_files/orthologer_QfO_2020_04.sorted.tsv)
+unique=$(LC_ALL=C comm -23 QfO_2020_04_benchmarking_service_files/orthologer_QfO_2020_04.sorted.tsv <(cat QfO_2020_04_benchmarking_service_files/{proteinortho,orthofinder,sonicparanoid}_QfO_2020_04.sorted.tsv | LC_ALL=C sort -u) | wc -l)
+awk -v u="$unique" -v t="$total" 'BEGIN {printf "OrthoLoger: %d (%.1f%%)\n", u, u/t*100}'
+```
