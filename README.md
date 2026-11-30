@@ -346,4 +346,4 @@ All the code used to analyze agreement between tools and identify tool specific 
 
 All the code used to standardize tool output for the benchmark-webservice pipeline is in the `make_qfo_files.py` file.
 
-All the code used to run the accuracy benchmark is in the `qfo_benchmarking_commands.md' file.
+All the code used to run the accuracy benchmark is in the `qfo_benchmarking_commands.md` file.
