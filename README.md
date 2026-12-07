@@ -322,9 +322,9 @@ The tools were compared using the following measures:
 
 | Category | Measurement |
 |----------|-------------|
-| Accuracy | Precision, recall, and F1 score |
 | Runtime and Memory | *`/usr/bin/time --verbose`* |
-| Agreement |	Pairwise overlap, Jaccard similarity, predictions unique to each tool, and predictions shared by all four tools |
+| Agreement | Pairwise overlap, Jaccard similarity, predictions unique to each tool, and predictions shared by all four tools |
+| Accuracy |	Precision, Recall, F1-Score |
 
 # Accuracy Benchmarking
 
@@ -340,10 +340,23 @@ Additionally, the benchmarking workflow was run on a server where the user accou
 
 # Code for project
 
-All the code used to run the four tools is in the `benchmarking_commands.md` file.
+## Computational Performance 
+All the code used to run the four tools is in the `benchmarking_commands.md` file. The  *`/usr/bin/time --verbose`* command was used to run each of the tools. All the code used to standardize tool output for the benchmark-webservice pipeline is in the `make_qfo_files.py` file.
 
+## Ortholog Prediction Counts and Tool Agreement
 All the code used to analyze agreement between tools and identify tool specific (unique) predictions and ortholog pairs shared among all four tools is in the `analysis_commands.md` file. 
 
-All the code used to standardize tool output for the benchmark-webservice pipeline is in the `make_qfo_files.py` file.
-
+## Accuracy
 All the code used to run the accuracy benchmark is in the `qfo_benchmarking_commands.md` file.
+
+## Figures
+Figure 1 was made in Excel using the statistics from the  *`/usr/bin/time --verbose`* command. 
+
+Figure 2 was made using the `upset_plot.py` file. 
+
+Figure 3 was made using the `jaccard_heatmap.py` file.
+
+Figure 4 was made using the `species_comparison_heatmap.py` file.
+
+Figure 5 was made in Excel using the data outputted from the QfO benchmark-webservice pipeline.
+
