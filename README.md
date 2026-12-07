@@ -30,6 +30,20 @@ Orthologs are genes in different species that evolved from a common ancestral ge
 
 Computational tools identify orthologs using different combinations of sequence similarity searches, reciprocal best-hit approaches, graph clustering, and phylogenetic analysis. Because these methods differ, they may produce different orthology predictions and computational requirements.
 
+# Repository Layout 
+
+The root directory `benchmarking_project` contains all the environment files needed to run the tools. This includes the `pixi.lock`, `pixi.toml`, `orthofinder.yaml`, and the `proteinortho.yaml`. 
+
+Also included is the `QFO_README.md` file. This file is copied from the QfO bencmarking-webservice. This contains the general information and proteome ID for each species within the dataset. 
+
+The `proteinortho6.pl` file is copied from the official Proteinortho GitLab, which contains the perl script to run Proteinortho.
+
+There are also 2 test data directories within the root directory. The `orthofinder_test_data` directory contains test data provided by the official OrthoFinder GitHub. The `proteinortho_test_data` contains test data provided by the official Proteiortho GitLab.
+
+The `Analysis_Code` directory contains all the files used to analyze the tools. This includes the `benchmarking_commands.md` file, which contains the code to run each tool. The `make_qfo_files.py` file contains the commands to standardize the output of each tool. The `analysis_commands.md` contains commands to analyze the output of each tool, including statistics such as number of ortholog pairs, overlap, and similarity. The `qfo_benchmarking_commands.md` file contains all the code needed to run the QfO bechmarking-webservice after cloning their repo. 
+
+The `Figures_Code` directory contains all the code files needed to create each figure in the results section of our paper.
+
 # Tool Installation
 
 ## Prerequisites
