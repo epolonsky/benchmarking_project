@@ -1,7 +1,8 @@
+
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
-#import necessary libraries
+
 
 #get the names and locations of the input files
 readme = Path("QFO_README.md")
@@ -17,10 +18,10 @@ with open(readme) as file:
     #read the file one line at a time
     for line in file:
 
-        #only read lines containing proteome information
+        #only reads lines containing proteome information
         if line.startswith("UP"):
 
-            #split the line into columns
+            #splits the line into columns
             parts = line.strip().split("\t")
 
             proteome_id = parts[0] 
@@ -77,13 +78,13 @@ files = {
     "OrthoLoger":     folder / "orthologer_QfO_2020_04.sorted.tsv",
 }
 
-#get all the unique species names and sort them alphabetically
+#get all the unique species names and then sort them alphabetically
 species = sorted(set(protein_species.values()))
 
 #store the index assigned to each species
 species_index = {}
 
-#set the initial species index to 0
+#set the initial species index to zero
 index = 0
 
 #assign an index to each species
@@ -91,6 +92,11 @@ for name in species:
     species_index[name] = index
     index += 1 
     #move to the next index
+
+
+#make the color scale be the same for each plot
+vmin = 0
+vmax = 52000
 
 #make one large plot to store the four heatmap subplots
 plt.figure(figsize=(22, 22))
@@ -132,7 +138,7 @@ for method in files:
     plt.subplot(2, 2, number)
 
     #display the matrix as a heatmap
-    plt.imshow(matrix, cmap="viridis")
+    plt.imshow(matrix, cmap="viridis", vmin=vmin, vmax=vmax)
 
     #add the prediction method as the heatmap title
     plt.title(method)
@@ -151,10 +157,7 @@ for method in files:
     #move to the next subplot
     number += 1
 
-#save and show the heatmap
+#save and display the heatmap
 plt.tight_layout()
 plt.savefig("species_comparison_heatmap.png",  dpi=300, bbox_inches="tight")
 plt.show()
-
-#the heatmap will visualize which pairs the tools had in common and which ones were unique for 
-#each tool
