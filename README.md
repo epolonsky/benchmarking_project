@@ -30,7 +30,7 @@ Orthologs are genes in different species that evolved from a common ancestral ge
 
 Computational tools identify orthologs using different combinations of sequence similarity searches, reciprocal best-hit approaches, graph clustering, and phylogenetic analysis. Because these methods differ, they may produce different orthology predictions and computational requirements.
 
-# Repository Layout 
+## Repository Layout 
 
 The root directory `benchmarking_project` contains all the environment files needed to run the tools. This includes the `pixi.lock`, `pixi.toml`, `orthofinder.yaml`, and the `proteinortho.yaml`. 
 
