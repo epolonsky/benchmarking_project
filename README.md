@@ -128,6 +128,7 @@ The results directory contains two additional files:
 - **snapshot.tsv:** Records information about each input proteome used in the analysis. The file includes a numerical identifier, species name, number of protein sequences, and total number of amino acids. This information helps identify and track the input proteomes used across analyses.
 
 </details>
+
 Run issue we were having before:
 [Forum About Error](https://gitlab.com/salvo981/sonicparanoid2/-/work_items/54)
 
