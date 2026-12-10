@@ -10,7 +10,7 @@ The four tools benchmarked are:
 |------|---------|------------------|--------|
 | SonicParanoid2 | 2.0.9 | Pixi environment (pixi) | [SonicParanoid2 GitLab](https://gitlab.com/salvo981/sonicparanoid2) |
 | Proteinortho   | 6.3.6  | Conda environment (proteinortho_env) | [Proteinortho GitLab](https://gitlab.com/paulklemm_PHD/proteinortho/-/tree/master?ref_type=heads)   |
-| OrthoFinder    | 2.5.5 | Conda environment (of3_env) | [OrthoFinder GitHub](https://orthofinder.github.io/OrthoFinder/) |
+| OrthoFinder    | 2.5.5 | Conda environment (of2_env) | [OrthoFinder GitHub](https://orthofinder.github.io/OrthoFinder/) |
 | OrthoLoger     | 3.9.1 | Pixi environment (pixi) | [OrthoLoger WebPage](https://orthologer.ezlab.org/) |
 
 
