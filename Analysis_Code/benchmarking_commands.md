@@ -18,7 +18,7 @@ cd benchmarking_project
 The orthology inference tools were run using separate software
 environments to avoid dependency conflicts.
 
-- OrthoFinder: Conda (`of3_env`)
+- OrthoFinder: Conda (`of2_env`)
 - Proteinortho: Conda (`proteinortho_env`)
 - SonicParanoid2: Pixi (`sonicparanoid`)
 - OrthoLoger: Pixi (`orthologer`)
@@ -69,11 +69,11 @@ rm -f datasets/QfO_release_2020_04_combined_all/*_DNA.fasta
 rm -f datasets/QfO_release_2020_04_combined_all/*_additional.fasta
 ```
 
-## Orthofinder
+## OrthoFinder
 
 ```bash
 # Activate the conda environment for OrthoFinder
-conda activate of3_env
+conda activate of2_env
 
 # Run OrthoFinder
 nohup /usr/bin/time --verbose -o orthofinder_resource_usage.txt orthofinder -f datasets/QfO_release_2020_04_combined_all -o orthofinder_results &
