@@ -200,8 +200,11 @@ Run on test data:
 The test data for OrthoLoger is obtained through running the `run_test.sh` script within OrthoLoger's installation.
 
 ```bash
+# Run the OrthoLoger set up script
+pixi run -e orthologer bash -c 'export PATH="$CONDA_PREFIX/bin:$PATH"; export ODBAPI_URL_VERSION=v12; cd "$CONDA_PREFIX/ORTHOLOGER-3.9.1/test/tests/prot"; bash setup.sh'
+
 # Run OrthoLoger with the test script
-pixi run -e orthologer bash -c 'export PATH="$CONDA_PREFIX/bin:$PATH"; "$CONDA_PREFIX/ORTHOLOGER-3.9.1/test/run_test.sh" prot/main'
+pixi run -e orthologer bash -c 'export PATH="$CONDA_PREFIX/bin:$PATH"; export DBAPI_URL_VERSION=v12; "$CONDA_PREFIX/ORTHOLOGER-3.9.1/test/run_test.sh" prot/main'
 ```
 
 <details>
