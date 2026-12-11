@@ -146,7 +146,7 @@ Test data for OrthoFinder was obtained from the OrthoFinder GitHub page.
 
 ```bash
 # Activate the Conda environment for OrthoFinder
-conda activate of3_env
+conda activate of2_env
 
 # Run OrthoFinder on the test data
 orthofinder -f orthofinder_test_data/
